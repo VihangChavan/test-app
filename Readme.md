@@ -1,61 +1,51 @@
 # quiz-cli
 
-## High-Level Description
+## Project overview
 
-Quiz CLI is an interactive command-line quiz game for people learning JavaScript. Choose a programming category and how many questions to answer, respond to numbered choices, then review your quiz results. You can start another round or quit.
+Quiz CLI is an interactive terminal game for people learning JavaScript. Pick a programming category, answer multiple-choice questions, and review your results before deciding whether to play again. You can answer all questions in a category or choose a shorter round of three or five when enough questions are available.
 
-## Features and tools
-
-**Features**
-- **Category-based quizzes:** Choose a category of programming questions.
-- **Flexible quiz length:** Answer all available questions or select three or five when the category has enough questions.
-- **Scored results and replay:** Review the results after answering and choose whether to play again.
-
-**Tools**
-- **Node.js 18 or newer:** Runs the command-line application; the project uses JavaScript ES modules and Node.js built-in APIs.
-- **npm:** Runs the scripts declared in `package.json`. No third-party dependencies are declared there.
-- **JSON question data:** The entry point loads quiz questions from `data/questions.json`.
-
-## Project Structure
-
-```text
-.
-├── index.js                  # CLI entry point; loads questions and runs the quiz flow
-├── package.json              # Project metadata, Node.js requirement, and npm scripts
-├── src/                      # Imported input, quiz, and terminal-color modules
-└── data/questions.json       # Quiz categories and question data loaded at startup
-```
-
-The files under `src/` and `data/` are referenced by `index.js`, but were not present in the repository's listed file tree when this README was prepared. Their roles above reflect those imports and runtime paths; confirm they are available before running the application.
+Node.js runs the JavaScript ES modules and provides the file-reading APIs used to load the JSON question bank. npm runs the start and test scripts in `package.json`.
 
 ## Setup instructions
 
-**Prerequisites:** Node.js 18 or newer and npm.
+**Prerequisites:** Node.js 18 or newer and npm (for the commands below).
 
-1. Open a terminal in the project root (the directory containing `package.json`).
-2. Confirm Node.js and npm are installed:
+1. Open a terminal in the project root, the directory containing `package.json`.
+2. Check that Node.js and npm are available:
 
    ```sh
    node --version
    npm --version
    ```
 
-3. No package installation is currently required: `package.json` declares no third-party dependencies, and no lockfile was listed. There are no configuration or database initialization steps shown in the available project files.
-4. Ensure the imported modules in `src/` and the question file `data/questions.json` exist in your checkout. They are required by `index.js`.
+3. Obtain a complete checkout before starting. The current checkout is missing four files required by `index.js`: `src/input.js`, `src/quiz.js`, `src/colors.js`, and `data/questions.json`. Ask the repository maintainer where to get them. `npm install` will not restore these project files; the manifest declares no third-party dependencies.
 
-## Getting Started
+## Usage examples
 
-From the project root, start the interactive quiz:
+Once you have the missing files, run this from the project root:
 
 ```sh
 npm start
 ```
 
-Choose a category and question count from the prompts, answer the numbered questions, and review your results. The application should display a welcome banner and category prompt, followed by a results summary when the selected questions are complete. This command is documented in `package.json`; it has not been run as part of preparing this README.
+1. At `Choose a category:`, pick any listed category.
+2. At `How many questions?`, choose `All questions`.
+3. Press Enter when prompted, then enter the number of your answer for each question. Press Enter between questions when prompted.
+4. After the final answer, look for the quiz results and the `Would you like to play again?` prompt. Decline to end the session.
 
-To run the available test script:
+The welcome banner and category menu indicate that startup worked; the results and replay prompt indicate that you completed a round. This flow is based on `index.js` and was not run.
 
-```sh
-npm test
-```
+## File structure
+
+| File | Role |
+| --- | --- |
+| `index.js` | CLI entry point. Loads questions, prompts for a category and round length, and runs the quiz loop. |
+| `package.json` | Declares the Node.js version requirement, ES module mode, and npm scripts. |
+| `Readme.md` | Setup and first-use guide. |
+
+The entry point also references files not included in this checkout: `src/input.js` for terminal prompts, `src/quiz.js` for the quiz and results, `src/colors.js` for terminal formatting, and `data/questions.json` for categories and questions.
+
+## Any other relevant details extracted from the codebase
+
+`npm test` runs Node.js's built-in test runner (`node --test`) from the project root. No test files are present in the current checkout, so a successful exit alone would not verify that the quiz works.
 
